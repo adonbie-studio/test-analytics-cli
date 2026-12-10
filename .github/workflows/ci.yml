@@ -9,19 +9,28 @@ on:
 permissions:
   contents: read
 
+env:
+  UV_VERSION: "0.12.19"
+
 jobs:
   test:
     runs-on: ubuntu-latest
     strategy:
       matrix:
         python: ["3.10", "3.12", "3.14"]
+    env:
+      UV_PYTHON: ${{ matrix.python }}
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
-        with:
-          python-version: ${{ matrix.python }}
+      # Sans action externe (seules les actions adonbie-studio sont autorisées) : dépôt public,
+      # récupéré par git, sans jeton.
+      - name: Checkout
+        run: |
+          git config --global --add safe.directory "$PWD"
+          git init -q .
+          git remote add origin "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY"
+          git fetch -q --depth 1 origin "$GITHUB_REF"
+          git checkout -q FETCH_HEAD
+      - run: pipx install "uv==$UV_VERSION"
       - run: uv run ruff check . && uv run ruff format --check .
       - run: uv run pytest
 
@@ -34,9 +43,15 @@ jobs:
       contents: read
       id-token: write  # trusted publishing PyPI, aucun jeton stocké
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      # Sans action externe (seules les actions adonbie-studio sont autorisées) : dépôt public,
+      # récupéré par git, sans jeton.
+      - name: Checkout
+        run: |
+          git config --global --add safe.directory "$PWD"
+          git init -q .
+          git remote add origin "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY"
+          git fetch -q --depth 1 origin "$GITHUB_REF"
+          git checkout -q FETCH_HEAD
+      - run: pipx install "uv==$UV_VERSION"
       - run: uv build
-      - run: uv publish
+      - run: uv publish --trusted-publishing always

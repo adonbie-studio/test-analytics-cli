@@ -3,8 +3,8 @@
 Activé par `TEST_ANALYTICS_UPLOAD=1` (ou `--ta-upload` pour pytest) : à la fin de l'exécution,
 l'adaptateur dépose le rapport que l'outil vient d'écrire, avec la configuration de la CLI
 (`test-analytics login`, ou TEST_ANALYTICS_URL / TEST_ANALYTICS_API_KEY). Indépendant du
-mode live, donc disponible pour toutes les formules ; si une session live existe, le rapport
-la finalise. Un échec d'envoi est signalé mais ne change jamais le résultat des tests.
+mode live ; si une session live existe, le rapport la finalise. Un échec d'envoi est signalé
+mais ne change jamais le résultat des tests.
 """
 
 from __future__ import annotations

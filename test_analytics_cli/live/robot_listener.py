@@ -4,7 +4,7 @@
     pabot --listener test_analytics_cli.live.robot_listener.LiveListener tests/
 
 Mode live avec `TEST_ANALYTICS_LIVE=1` ; envoi automatique de `output.xml` dès que Robot l'a
-écrit avec `TEST_ANALYTICS_UPLOAD=1` (sans CI, toutes formules). Avec Pabot, chaque
+écrit avec `TEST_ANALYTICS_UPLOAD=1` (aussi sans CI). Avec Pabot, chaque
 processus écrit son propre `output.xml` : déposez le rapport fusionné par Pabot
 (`test-analytics run … -- pabot …`), l'envoi automatique y est désactivé.
 

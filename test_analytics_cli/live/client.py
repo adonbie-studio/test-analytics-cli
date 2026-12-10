@@ -3,8 +3,8 @@
 - Les appels des frameworks (`test_started`, `test_finished`) ne font que mettre l'événement
   dans un tampon borné ; un fil d'arrière-plan l'envoie par lots compressés (gzip).
 - Nouvel essai avec attente croissante et aléatoire, `Retry-After` respecté ; délais courts.
-- Après des échecs répétés, ou si la plateforme refuse la session, le client se désactive en
-  silence : les tests continuent, le rapport final sera déposé normalement.
+- Après des échecs répétés, ou si la plateforme refuse la session, le client se désactive avec
+  un avertissement : les tests continuent, le rapport final sera déposé normalement.
 - La clé API n'apparaît jamais dans les journaux.
 """
 
@@ -170,7 +170,8 @@ class LiveClient:
         event = {"event_id": self._event_id(), "type": kind, "test": _clean(test)}
         with self._lock:
             if len(self._buffer) >= self._max_buffer:
-                self._buffer.popleft()  # tampon plein : les plus anciens sont perdus
+                # tampon plein : les plus anciens sont écartés (le rapport final reste complet)
+                self._buffer.popleft()
                 self.dropped += 1
             self._buffer.append(event)
             full = len(self._buffer) >= self._batch_size

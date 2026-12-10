@@ -144,7 +144,7 @@ def _check_upload(response: httpx.Response) -> dict[str, Any]:
     if status in (200, 202):
         return body
     if status == 403 and body.get("code") == "plan_limit_reached":
-        # Quota de la formule (nombre du mois, taille, stockage) : le rapport est refusé.
+        # Quota de l'abonnement ou de la licence (nombre du mois, taille, stockage) : refusé.
         raise CliError(Exit.REJECTED, f"Rapport refusé : {detail}", error_code=body.get("code"))
     if status in (401, 403):
         raise CliError(Exit.DENIED, f"Accès refusé : {detail}", error_code=body.get("code"))

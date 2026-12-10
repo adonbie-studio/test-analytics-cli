@@ -2,7 +2,7 @@
 
 - mode live : `TEST_ANALYTICS_LIVE=1` ou `--ta-live` ;
 - envoi automatique du rapport en fin de session : `TEST_ANALYTICS_UPLOAD=1` ou
-  `--ta-upload` (sans CI, toutes formules) ; sans `--junitxml`, le rapport est écrit dans
+  `--ta-upload` (aussi sans CI) ; sans `--junitxml`, le rapport est écrit dans
   `test-analytics-junit.xml`.
 
 L'identité envoyée est celle du rapport `--junitxml` de pytest (suite `junit_suite_name`,

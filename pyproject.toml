@@ -1,6 +1,6 @@
 [project]
 name = "test-analytics-cli"
-version = "0.1.0"
+version = "0.1.1"
 description = "CLI test-analytics : dépôt de rapports vers Test Analytics Platform, plugin pytest et listener Robot Framework du mode live"
 readme = "README.md"
 license = "MIT"

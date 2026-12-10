@@ -285,7 +285,7 @@ class K6JsonReader:
 
 class PerformanceLiveClient(LiveClient):
     """Client d'une campagne live : mêmes garanties que le client des tests (tampon borné,
-    fil d'arrière-plan, essais, désactivation silencieuse), lots de fenêtres."""
+    fil d'arrière-plan, essais, désactivation avec avertissement), lots de fenêtres."""
 
     OPEN_PATH = "/api/v1/projects/{project_id}/live-performance-sessions"
     BATCH_PATH = "/api/v1/live-sessions/{session_id}/metrics"

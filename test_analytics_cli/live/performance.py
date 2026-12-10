@@ -22,10 +22,11 @@ import csv
 import json
 import logging
 import math
+import re
 import threading
 import time
 from dataclasses import dataclass, field
-from datetime import UTC, datetime
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
@@ -133,7 +134,7 @@ class Aggregator:
 
 def _as_contract(start: int, label: str, window: _Window) -> dict[str, Any]:
     out: dict[str, Any] = {
-        "start": datetime.fromtimestamp(start, tz=UTC).isoformat(),
+        "start": datetime.fromtimestamp(start, tz=timezone.utc).isoformat(),
         "label": label,
         "samples": window.samples,
         "errors": window.errors,
@@ -228,6 +229,16 @@ class JtlCsvReader:
         return get
 
 
+_FRACTION = re.compile(r"\.(\d+)")
+
+
+def _k6_time(text: str) -> datetime:
+    """Horodatage k6 (fraction jusqu'à la nanoseconde) : Python 3.10 n'accepte que 3 ou 6
+    chiffres, ramenés ici à 6."""
+    text = _FRACTION.sub(lambda m: "." + m.group(1)[:6].ljust(6, "0"), text, count=1)
+    return datetime.fromisoformat(text.replace("Z", "+00:00"))
+
+
 class K6JsonReader:
     """Sortie `k6 run --out json` : une ligne JSON par point."""
 
@@ -258,9 +269,7 @@ class K6JsonReader:
             tags = point.get("tags") or {}
             try:
                 elapsed = round(float(point["value"]))
-                end = round(
-                    datetime.fromisoformat(point["time"].replace("Z", "+00:00")).timestamp() * 1000
-                )
+                end = round(_k6_time(point["time"]).timestamp() * 1000)
             except (KeyError, TypeError, ValueError):
                 self.invalid += 1
                 continue

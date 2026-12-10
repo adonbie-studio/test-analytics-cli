@@ -167,3 +167,12 @@ def _no_network(monkeypatch):
     monkeypatch.setattr(
         live_client, "TRANSPORT", httpx.MockTransport(lambda r: httpx.Response(503))
     )
+
+
+def test_k6_times_keep_their_fraction_on_every_python():
+    from test_analytics_cli.live.performance import _k6_time
+
+    assert _k6_time("2026-11-01T10:00:01.123456789Z").isoformat() == (
+        "2026-11-01T10:00:01.123456+00:00"
+    )
+    assert _k6_time("2026-11-01T10:00:01.5Z").microsecond == 500000

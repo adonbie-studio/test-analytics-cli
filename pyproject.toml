@@ -33,7 +33,7 @@ test_analytics_live = "test_analytics_cli.live.pytest_plugin"
 dev = ["pytest>=8.4", "ruff>=0.13"]
 
 [build-system]
-requires = ["uv_build>=0.12,<0.13"]
+requires = ["uv_build>=0.12,<0.14"]
 build-backend = "uv_build"
 
 [tool.uv.build-backend]

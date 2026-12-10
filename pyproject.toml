@@ -1,0 +1,54 @@
+[project]
+name = "test-analytics-cli"
+version = "0.1.0"
+description = "CLI test-analytics : dépôt de rapports vers Test Analytics Platform, plugin pytest et listener Robot Framework du mode live"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"  # installée sur les agents de CI, souvent en 3.10 à 3.12
+dependencies = [
+    "typer>=0.17",
+    "httpx>=0.28",
+    "defusedxml>=0.7.1",
+]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Framework :: Pytest",
+    "Framework :: Robot Framework",
+    "Topic :: Software Development :: Testing",
+]
+
+[project.urls]
+Source = "https://github.com/adonbie-studio/test-analytics-cli"
+Issues = "https://github.com/adonbie-studio/test-analytics-cli/issues"
+
+[project.scripts]
+test-analytics = "test_analytics_cli.main:app"
+
+# Plugin pytest du mode live, inactif sans TEST_ANALYTICS_LIVE=1 ou --ta-live.
+[project.entry-points.pytest11]
+test_analytics_live = "test_analytics_cli.live.pytest_plugin"
+
+[dependency-groups]
+dev = ["pytest>=8.4", "ruff>=0.13"]
+
+[build-system]
+requires = ["uv_build>=0.12,<0.13"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = "test_analytics_cli"
+module-root = ""
+
+[tool.ruff]
+target-version = "py310"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "W", "F", "I", "B", "UP", "S", "SIM", "RUF"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["test_analytics_cli"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101", "S105", "S106"]
